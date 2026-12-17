@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "author": "Smart Irrigation System Project",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-pi-pico", "id": "pico", "top": 240, "left": 360, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -89.6,
+      "left": 101.6,
+      "attrs": { "pins": "i2c", "i2cAddress": "0x27" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 105.9,
+      "left": 33,
+      "attrs": { "temperature": "24", "humidity": "40" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "soilPot",
+      "top": 335,
+      "left": 100,
+      "attrs": { "value": "512" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "soilGuide",
+      "top": 425,
+      "left": 15,
+      "attrs": {
+        "text": "SOIL MOISTURE GUIDE\n0–29% = DRY (watering needed)\n30–100% = NORMAL\nWatch the LCD for the current Soil % reading."
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "dhtPullup",
+      "top": 180,
+      "left": 210,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "pumpLed",
+      "top": 265,
+      "left": 650,
+      "attrs": { "color": "red", "label": "Pump" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pumpResistor",
+      "top": 224.75,
+      "left": 576,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "modeButton",
+      "top": 520,
+      "left": 250,
+      "attrs": { "color": "blue", "label": "Mode" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "waterButton",
+      "top": 520,
+      "left": 400,
+      "attrs": { "color": "green", "label": "Manual Water" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "resetButton",
+      "top": 520,
+      "left": 550,
+      "attrs": { "color": "yellow", "label": "Reset" }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb",
+      "top": 90.4,
+      "left": 692.3,
+      "attrs": { "common": "anode" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgbRedResistor",
+      "top": 80.75,
+      "left": 576,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgbGreenResistor",
+      "top": 138.35,
+      "left": 576,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgbBlueResistor",
+      "top": 176.75,
+      "left": 576,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 386.4, "left": 654.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "lcd:SDA", "pico:GP0", "green", [ "h-67.2", "v115.4", "h327.6" ] ],
+    [ "lcd:SCL", "pico:GP1", "blue", [ "h-48", "v96.3", "h308.4" ] ],
+    [ "lcd:VCC", "pico:3V3", "red", [ "h-115.2", "v339.25" ] ],
+    [ "lcd:GND", "pico:GND.1", "black", [ "h-76.8", "v144", "h337.2" ] ],
+    [ "dht:SDA", "pico:GP3", "green", [] ],
+    [ "dht:VCC", "pico:3V3", "red", [] ],
+    [ "dht:GND", "pico:GND.1", "black", [] ],
+    [ "dhtPullup:1", "pico:3V3", "red", [] ],
+    [ "dhtPullup:2", "dht:SDA", "orange", [ "v44.75", "h-201.7" ] ],
+    [ "pumpLed:A", "pumpResistor:1", "red", [] ],
+    [ "pumpResistor:2", "pico:GP4", "orange", [] ],
+    [ "pumpLed:C", "pico:GND.1", "black", [] ],
+    [ "modeButton:1.l", "pico:GP6", "yellow", [ "v-14.6", "h116" ] ],
+    [ "modeButton:2.l", "pico:GND.1", "black", [] ],
+    [ "waterButton:1.l", "pico:GP7", "yellow", [] ],
+    [ "waterButton:2.l", "pico:GND.1", "black", [] ],
+    [ "resetButton:1.l", "pico:GP8", "yellow", [ "v-14.6", "h-184" ] ],
+    [ "resetButton:2.l", "pico:GND.1", "black", [] ],
+    [ "rgb:COM", "pico:3V3", "red", [] ],
+    [ "rgb:R", "rgbRedResistor:1", "red", [] ],
+    [ "rgbRedResistor:2", "pico:GP9", "orange", [] ],
+    [ "rgb:G", "rgbGreenResistor:1", "green", [] ],
+    [ "rgbGreenResistor:2", "pico:GP10", "orange", [] ],
+    [ "rgb:B", "rgbBlueResistor:1", "blue", [] ],
+    [ "rgbBlueResistor:2", "pico:GP11", "orange", [] ],
+    [ "buzzer:2", "pico:GP12", "purple", [] ],
+    [ "buzzer:1", "pico:GND.1", "black", [] ],
+    [ "soilPot:GND", "pico:GND.1", "black", [] ],
+    [ "soilPot:SIG", "pico:GP26", "purple", [] ],
+    [ "soilPot:VCC", "pico:3V3", "red", [] ]
+  ],
+  "dependencies": {}
+}
